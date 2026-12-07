@@ -1,0 +1,22 @@
+Landscape calculation parameters
+x_lim = [-4.5, 15.0]
+y_lim = [0.4, 16.3]
+xyGridSpacing = 1
+dt = 0.02
+D = 0.22
+numTimeSteps = 2000000
+starttime = 100000
+Tra_grid = 200
+sigma = 1.5
+epsilon = 1e-12
+upper_percentile = 99
+upper = 15.542806682987425
+upper_high_percentile = 99.9
+upper_high = 19.498869203624075
+compression_scale = 3.9560625206366495
+total_samples = 607999680
+zero_count_grid_number = 2394
+pot_U_raw_min = 0.0
+pot_U_raw_max = 21.023157157589658
+pot_U_min = 0.0
+pot_U_max = 18.981917502524396
