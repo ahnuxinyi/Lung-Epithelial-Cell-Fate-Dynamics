@@ -3,14 +3,13 @@ clear;
 close all;
 
 %% ===============================
-% 2. 路径：mouse retina
 %% ===============================
 landscape_dir = 'E:\upgrate\ultimate\landscapedata_New_final_0.3\';
 dir_path = 'E:\upgrate\ultimate\New_path\';
 out_dir = 'E:\毕业论文\小论文\ai\figure1\';
 
 %% ===============================
-% 2. 读取势能景观
+% 读取势能景观
 %% ===============================
 Xgrid = readmatrix(fullfile(landscape_dir,'Xgrid.csv'));
 Ygrid = readmatrix(fullfile(landscape_dir,'Ygrid.csv'));
@@ -19,7 +18,7 @@ U     = readmatrix(fullfile(landscape_dir,'pot_U.csv'));
 % ⚠️ 转置非常关键
 
 %% ===============================
-% 3. 绘制势能地形
+% 绘制势能地形
 %% ===============================
 figure('Color','w');
 surf(Xgrid, Ygrid, U, 'EdgeColor','none');
@@ -63,7 +62,7 @@ hold on;
 % axis off
 
 %% ===============================
-% 4. 势能网格（黑色格线）
+% 势能网格（黑色格线）
 %% ===============================
 mesh(Xgrid(1:8:end,1:8:end), ...
      Ygrid(1:8:end,1:8:end), ...
@@ -71,7 +70,7 @@ mesh(Xgrid(1:8:end,1:8:end), ...
      'EdgeColor','k','LineWidth',0.6,'FaceColor','none');
 
 %% ===============================
-% 5. 路径分类
+% 路径分类
 %% ===============================
 
 % 🔵 
@@ -87,7 +86,7 @@ paths_3 = { ...
     'krt8_to_at1.csv'};
 
 %% ===============================
-% 6. 绘制路径
+% 绘制路径
 %% ===============================
 
 % 1
@@ -127,13 +126,13 @@ for i = 1:length(paths_3)
 end
 
 %% ===============================
-% 7. 保存
+% 保存
 %% ===============================
 saveas(gcf, fullfile(out_dir,'landscape_lap.fig'));
 print(gcf,'-dpdf','-r600', fullfile(out_dir,'3d景观图.pdf'));
 
 %% ===============================
-% 8. 插值函数（作者自定义）
+% 插值函数
 %% ===============================
 function U_path = interpolateU(Xgrid,Ygrid,U,path)
     U_path = interp2(Xgrid,Ygrid,U, ...

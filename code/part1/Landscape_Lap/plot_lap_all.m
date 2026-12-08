@@ -29,9 +29,6 @@ show_tick_labels = false;
 %% ===============================
 % 2. 复制 plot_landescape_noscale_all.m 的颜色与 Z 轴设置
 %% ===============================
-
-% 参考景观程序用以下七组 pot_U.csv 确定共同颜色范围。
-% 注意：0.30 只参与颜色范围计算，不会额外生成 D=0.30 路径图。
 color_reference_D_values = ...
     [0.20, 0.22, 0.24, 0.26, 0.30, 0.35, 0.40];
 all_color_U_values = [];
@@ -58,13 +55,10 @@ if isempty(all_color_U_values)
     error('参考 pot_U.csv 中没有可用于设置颜色范围的有限值。');
 end
 
-% 与 plot_landescape_noscale_all.m 完全相同的颜色范围算法。
-% 此范围只控制颜色映射，不会修改或截断路径图的 U 数值。
 common_lower = min(all_color_U_values);
 common_upper = prctile(all_color_U_values, 99);
 common_clim = [common_lower, common_upper];
 
-% 与参考程序完全相同的 Z 轴范围和刻度
 common_zlim = [0, 18.0];
 common_zticks = [0, 6, 12, 18];
 
@@ -124,7 +118,7 @@ for iD = 1:numel(D_values)
               mat2str(size(U_raw)));
     end
 
-    %% 4.2 处理无效值（不截断任何有限势能值）
+    %% 4.2 处理无效值
     U = U_raw;
     U(~isfinite(U)) = NaN;
 
@@ -242,7 +236,7 @@ end
 fprintf('\n六个 D 的景观带路径图已全部完成。\n');
 
 %% ===============================
-% 5. 插值函数（作者自定义）
+% 5. 插值函数
 %% ===============================
 
 function U_path = interpolateU(Xgrid, Ygrid, U, path_data)
